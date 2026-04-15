@@ -46,7 +46,7 @@ const OnboardingPage = () => {
   
   const handleRandomAvatar = () => {
     const idx = Math.floor(Math.random() * 100) + 1;
-    const randomAvatar = `https://avatar.iran.liara.run/public/${idx}.png`
+    const randomAvatar = `https://api.dicebear.com/9.x/avataaars/svg?seed=${idx}`
 
     setFormState({...formState, profilePicture: randomAvatar})
     toast.success("Avatar changed succesfully",{ style: { fontSize: '14px', padding: '8px 12px' } })

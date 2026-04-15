@@ -7,6 +7,7 @@ import NotificationPage from './pages/NotificationPage.jsx'
 import OnboardingPage from './pages/OnboardingPage.jsx'
 import ChatPage from './pages/ChatPage.jsx'
 import CallPage from './pages/CallPage.jsx'
+import FriendsPage from './pages/FriendsPage.jsx'
 import { Toaster } from 'react-hot-toast'
 import { useQuery } from '@tanstack/react-query'
 import { axiosInstance } from './lib/axios.js'
@@ -33,7 +34,7 @@ const App = () => {
  
   return (
 
-    <div className="h-screen text-5xl" data-theme={theme}>
+    <div className="min-h-screen bg-base-100 text-base-content" data-theme={theme}>
       
       <Routes>
           
@@ -84,6 +85,15 @@ const App = () => {
           ) 
           } 
           />
+
+
+          <Route path="/friends" element={isAutheticated && isOnboarded ? (
+            <Layout showSidebar={true}>
+              <FriendsPage />
+            </Layout>
+          ) : (
+            <Navigate to={!isAutheticated ? "/login" : "/onboarding"} />
+          )} />
 
 
           <Route path="/chat/:id" element={isAutheticated && isOnboarded ? (
